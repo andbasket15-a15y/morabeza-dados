@@ -87,7 +87,7 @@ def perfil_segmentos(rfm: pd.DataFrame, segmentos: pd.Series) -> pd.DataFrame:
     # TODO 8: junta ao rfm as colunas segmento e horeca (tipo == "HORECA") com assign,
     #         agrupa por segmento e calcula: clientes (size), médias de recencia, frequencia,
     #         valor e ticket_medio, e pct_horeca (média de horeca × 100). Arredonda a 1 casa.
-    dados = rfm.assign(segmento=segmentos, horeca=rfm["tipo"] == "HORECA").astype(int)
+    dados = rfm.assign(segmento=segmentos, horeca=(rfm["tipo"] == "HORECA").astype(int))
     perfil = dados.groupby("segmento").agg(
         clientes=("segmento", "size"),
         recencia=("recencia", "mean"),
