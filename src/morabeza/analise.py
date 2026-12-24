@@ -25,6 +25,7 @@ def juntar(vendas: pd.DataFrame, clientes: pd.DataFrame, produtos: pd.DataFrame)
     # TODO 2: junta às vendas as colunas cliente_id, tipo e ilha dos clientes (merge on="cliente_id")
     #         e as colunas produto_id, nome e categoria dos produtos (merge on="produto_id").
     df = (vendas.merge(clientes[["cliente_id", "tipo", "ilha"]], on="cliente_id", how="left")).merge(produtos[["produto_id", "nome", "categoria"]], on="produto_id", how="left")
+    
     # TODO 3: cria a coluna total = quantidade * preco_unitario (numa linha, sem ciclos).
     df["total"] = df["quantidade"] * df["preco_unitario"]
     return df
@@ -56,7 +57,6 @@ def quota_por_tipo(df: pd.DataFrame) -> pd.Series:
 
 def aplicar_desconto(df: pd.DataFrame) -> pd.DataFrame:
     """Acrescenta total_com_desconto: 5% de desconto nas linhas com 20 ou mais unidades.
-
     Vetorizado com np.where, sem ciclos for.
     """
     df = df.copy()

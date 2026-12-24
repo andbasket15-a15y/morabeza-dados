@@ -27,8 +27,10 @@ def main(argv: list[str] | None = None) -> int:
     # TODO 6: carrega a configuração (args.config) e lê as vendas do ficheiro indicado nela.
     config = carregar_config(args.config)
     vendas = ler_vendas(config["ficheiro_vendas"])
+    
     # TODO 7: regista no log: logger.info("Li %d vendas de %s", ...). Não uses print para isto.
     logger.info("Li %d vendas de %s", len(vendas), config["ficheiro_vendas"])
+    
     # TODO 8: calcula a faturação por ilha. Sem --ilha, imprime "Faturação total: <valor> <moeda>".
     #         Com --ilha, imprime "Faturação em <ilha>: <valor> <moeda>".
     #         Se a ilha não existir, logger.error(...) e devolve 1. No fim, devolve 0.
